@@ -1,29 +1,32 @@
-import { DarkTheme, DefaultTheme, ThemeProvider } from '@react-navigation/native';
-import { useFonts } from 'expo-font';
-import { Stack } from 'expo-router';
-import { StatusBar } from 'expo-status-bar';
-import 'react-native-reanimated';
+import React from 'react'
 
-import { useColorScheme } from '@/hooks/useColorScheme';
+import { Text, View } from 'react-native'
 
-export default function RootLayout() {
-  const colorScheme = useColorScheme();
+import { useFonts } from 'expo-font'
+import { Slot } from 'expo-router'
+import { StatusBar } from 'expo-status-bar'
+
+import { globalStyles } from '@/styles/global-styles'
+
+
+const RootLayout = () => {
+
   const [loaded] = useFonts({
     SpaceMono: require('../assets/fonts/SpaceMono-Regular.ttf'),
-  });
+  })
 
-  if (!loaded) {
-    // Async font loading only occurs in development.
+  if(!loaded){
     return null;
   }
 
   return (
-    <ThemeProvider value={colorScheme === 'dark' ? DarkTheme : DefaultTheme}>
-      <Stack>
-        <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
-        <Stack.Screen name="+not-found" />
-      </Stack>
-      <StatusBar style="auto" />
-    </ThemeProvider>
-  );
+    <View style={globalStyles.background}>
+      <Text>RootLayout</Text>
+      <Slot />
+      <Text>Footer</Text>
+      <StatusBar style='light' />
+    </View>
+  )
 }
+
+export default RootLayout
