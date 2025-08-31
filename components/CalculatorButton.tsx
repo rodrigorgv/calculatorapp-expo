@@ -23,7 +23,8 @@ const CalculatorButton = ({ label, color = Colors.darkGray, blackText = false, d
             onPress={() => {
                 Haptics.notificationAsync(
                     Haptics.NotificationFeedbackType.Success
-                )
+                );
+                onPress();
             }}
         >
             <Text style={{
